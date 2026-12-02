@@ -41,16 +41,16 @@ public:
   static const unsigned BUCKET_MS =
       100; // Milliseconds per bucket in the history
   static const unsigned HISTORY_BUCKETS =
-      50; // Number of buckets in the history (Maximun 64!!!)
+      64; // Number of buckets in the history (Maximun 64!!!)
   static const unsigned HISTORY_MS =
       BUCKET_MS * HISTORY_BUCKETS; // Total history time
   static constexpr double MIN_THRESHOLD_BUCKET_RATIO =
-      0.8; // Minimum number of changed buckets to be considered video
+      1; // Minimum number of changed buckets to be considered video
   static constexpr double MIN_KEEP_BUCKET_RATIO =
-      0.3; // Minimum number of changed buckets for a cell that is already
+      0.2; // Minimum number of changed buckets for a cell that is already
            // video to stay video
   static constexpr double MIN_VIDEO_REGION_RATIO =
-      0.15; // Minimum ratio of video region to framebuffer area to be
+      0.10; // Minimum ratio of video region to framebuffer area to be
             // considered video
   //_________________________
 

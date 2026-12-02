@@ -236,7 +236,7 @@ core::Rect VideoDetector::findLargestVideoArea() const {
     }
   }
 
-  if(largestArea < MIN_VIDEO_REGION_RATIO * fbRect.area()){
+  if (largestArea < MIN_VIDEO_REGION_RATIO * fbRect.area()) {
     return core::Rect();
   }
 
@@ -281,10 +281,20 @@ void VideoDetector::markChangedCell(Cell &cell, const core::Rect &r) {
 
 void VideoDetector::checkActiveCell(Cell &cell) {
   unsigned changedBuckets = countChangedBuckets(cell);
-  if (changedBuckets >= MIN_THRESHOLD_BUCKET_RATIO * HISTORY_BUCKETS) {
-    cell.active = true;
+  
+  //We have two diffrent thresholds to avoid flickering.
+  if (cell.active) {
+    if (changedBuckets >= MIN_KEEP_BUCKET_RATIO * HISTORY_BUCKETS) {
+      cell.active = true;
+    } else {
+      cell.active = false;
+    }
   } else {
-    cell.active = false;
+    if (changedBuckets >= MIN_THRESHOLD_BUCKET_RATIO * HISTORY_BUCKETS) {
+      cell.active = true;
+    } else {
+      cell.active = false;
+    }
   }
   if (cell.children != nullptr) {
     for (int i = 0; i < 4; i++) {
@@ -312,7 +322,7 @@ void VideoDetector::splitCell(Cell &cell) {
   for (int i = 0; i < 4; i++) {
     cell.children[i].historicalBuckets = cell.historicalBuckets;
     cell.children[i].lastBucket = cell.lastBucket;
-    // cell.children[i].active = cell.active;
+    cell.children[i].active = cell.active;
   }
 }
 
