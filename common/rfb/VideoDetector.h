@@ -50,8 +50,14 @@ public:
       0.2; // Minimum number of changed buckets for a cell that is already
            // video to stay video
   static constexpr double MIN_VIDEO_REGION_RATIO =
-      0.10; // Minimum ratio of video region to framebuffer area to be
+      0.1; // Minimum ratio of video region to framebuffer area to be
             // considered video
+  static constexpr double FULLSCREEN_VIDEO_REGION_RATIO =
+      0.80; // Minimum ratio of video region to framebuffer area to be
+            // considered fullscreen video
+  static constexpr double FULLSCREEN_KEEP_VIDEO_REGION_RATIO =
+      0.60; // Minimum ratio of video region to framebuffer area to keep fullscreen video
+            // status
   //_________________________
 
   VideoDetector();

@@ -236,8 +236,26 @@ core::Rect VideoDetector::findLargestVideoArea() const {
     }
   }
 
+  //If candidate is to small, dont consider it video.
   if (largestArea < MIN_VIDEO_REGION_RATIO * fbRect.area()) {
     return core::Rect();
+  }
+
+  
+  bool wasFullscreen = false;
+  if (videoRegion == core::Region(fbRect)) {
+    wasFullscreen = true;
+  }
+  
+  //Use asymmetric thresholds to avoid flickering between fullscreen and not fullscreen.
+  if (wasFullscreen) {
+    if (largestArea >= FULLSCREEN_KEEP_VIDEO_REGION_RATIO * fbRect.area()) {
+      return fbRect;
+    }
+  } else {
+    if (largestArea > FULLSCREEN_VIDEO_REGION_RATIO * fbRect.area()) {
+      return fbRect;
+    }
   }
 
   return largest.intersect(fbRect);
