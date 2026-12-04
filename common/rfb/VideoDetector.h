@@ -32,10 +32,23 @@ class PixelBuffer;
 
 class VideoDetector {
 public:
-  // Setting variables to tune
+  // Setting variables
   //_________________________
   //  Min/Max size of the grid cells in the quadtree.
+
+  // &&& Variables that will be tuned during testing &&&
+
   static const int GRID_SIZE_MAX = 128;
+
+  static constexpr double MIN_THRESHOLD_BUCKET_RATIO =
+      1; // Minimum number of changed buckets to be considered video
+
+  static constexpr double MIN_KEEP_BUCKET_RATIO =
+      0.2; // Minimum number of changed buckets for a cell that is already
+           // video to stay video
+
+  // &&& Variables that will be fixed during testing &&&
+
   static const int GRID_SIZE_MIN = 8;
 
   static const unsigned BUCKET_MS =
@@ -44,20 +57,16 @@ public:
       64; // Number of buckets in the history (Maximun 64!!!)
   static const unsigned HISTORY_MS =
       BUCKET_MS * HISTORY_BUCKETS; // Total history time
-  static constexpr double MIN_THRESHOLD_BUCKET_RATIO =
-      1; // Minimum number of changed buckets to be considered video
-  static constexpr double MIN_KEEP_BUCKET_RATIO =
-      0.2; // Minimum number of changed buckets for a cell that is already
-           // video to stay video
+
   static constexpr double MIN_VIDEO_REGION_RATIO =
-      0.1; // Minimum ratio of video region to framebuffer area to be
-            // considered video
+      0.10; // Minimum ratio of video region to framebuffer area to be
+           // considered video
   static constexpr double FULLSCREEN_VIDEO_REGION_RATIO =
       0.80; // Minimum ratio of video region to framebuffer area to be
             // considered fullscreen video
   static constexpr double FULLSCREEN_KEEP_VIDEO_REGION_RATIO =
-      0.60; // Minimum ratio of video region to framebuffer area to keep fullscreen video
-            // status
+      0.60; // Minimum ratio of video region to framebuffer area to keep
+            // fullscreen video status
   //_________________________
 
   VideoDetector();
