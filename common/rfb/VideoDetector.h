@@ -114,6 +114,8 @@ private:
 
   timeval startTime; // Time when VideoDetector was initialized
 
+  unsigned lastEvaluatedBucket = 0; // Bucket index of the last evaluation
+
   // Adds the rects of the smallest cells (the leaves) in the cell's
   // quadtree to cellRects
   void collectCellRects(const Cell &cell);

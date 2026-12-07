@@ -129,6 +129,11 @@ bool VideoDetector::addChanged(const core::Region &changed) {
     }
   }
 
+  // Only evaluate video region once per bucket.
+  if (now == lastEvaluatedBucket)
+    return false;
+  lastEvaluatedBucket = now;
+
   // Determine which cells have had enough damage to be concidered video
   for (SuperCell &cell : superCells) {
     checkActiveCell(cell);
