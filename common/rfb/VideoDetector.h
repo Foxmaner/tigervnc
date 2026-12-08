@@ -41,10 +41,10 @@ public:
   static const int GRID_SIZE_MAX = 128;
 
   static constexpr double MIN_THRESHOLD_BUCKET_RATIO =
-      1; // Minimum number of changed buckets to be considered video
+      0.50; // Minimum number of changed buckets to be considered video
 
   static constexpr double MIN_KEEP_BUCKET_RATIO =
-      0.2; // Minimum number of changed buckets for a cell that is already
+      0.25; // Minimum number of changed buckets for a cell that is already
            // video to stay video
 
   // &&& Variables that will be fixed during testing &&&
@@ -54,7 +54,7 @@ public:
   static const unsigned BUCKET_MS =
       100; // Milliseconds per bucket in the history
   static const unsigned HISTORY_BUCKETS =
-      64; // Number of buckets in the history (Maximun 64!!!)
+      50; // Number of buckets in the history (Maximun 64!!!)
   static const unsigned HISTORY_MS =
       BUCKET_MS * HISTORY_BUCKETS; // Total history time
 
