@@ -3,7 +3,9 @@
 # Plays a webm video fullscreen in Xvnc with the video debugger overlay,
 # which shows the detected video areas next to the ground truth zones
 # from <video>.zones. The logs and the overlap results are saved in
-# benchmarking/results/<test name>_<date>_<time>/.
+# benchmarking/results/<date>_<time>_detection_<test name>_<video nr>/,
+# where the video number is taken from the file name, e.g. video_2.avi
+# gives 2.
 #
 # Usage: test_video.sh <video.webm> [test name]
 #
@@ -18,10 +20,12 @@ set -euo pipefail
 REPO_DIR=$(cd "$(dirname "$0")/../.." && pwd)
 XVNC=${XVNC:-$REPO_DIR/build/unix/xserver/hw/vnc/Xvnc}
 VIDEO=${1:?Usage: $0 <video.webm>}
-TEST_NAME=${2:-$(basename "${VIDEO%.*}")}
+TEST_NAME=${2:-test}
+# The digits in the file name, e.g. 2 for video_2.avi
+VIDEO_NR=$(basename "${VIDEO%.*}" | tr -cd '0-9')
 DISPLAY_NUM=${DISPLAY_NUM:-9}
 
-RESULT_DIR=$REPO_DIR/benchmarking/results/${TEST_NAME}_$(date +%Y%m%d_%H%M%S)_detection
+RESULT_DIR=$REPO_DIR/benchmarking/results/$(date +%Y%m%d_%H%M%S)_detection_${TEST_NAME}_${VIDEO_NR}
 mkdir -p "$RESULT_DIR"
 
 # Match the display to the video size, so it plays unscaled and the
@@ -153,6 +157,7 @@ awk -F, -v out="$RESULT_DIR/success.csv" '
 {
   echo "test=$TEST_NAME"
   echo "video=$VIDEO"
+  echo "video_nr=$VIDEO_NR"
   echo "video_size=$GEOMETRY"
   echo "duration=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VIDEO")"
   echo "geometry=$GEOMETRY"
