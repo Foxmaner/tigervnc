@@ -73,6 +73,13 @@ for _ in $(seq 50); do
   sleep 0.1
 done
 
+# Stop if Xvnc did not start, e.g. because of an unknown option
+if [ ! -S /tmp/.X11-unix/X$DISPLAY_NUM ]; then
+  echo "Xvnc did not start, see $RESULT_DIR/Xvnc.log" >&2
+  tail -5 "$RESULT_DIR/Xvnc.log" >&2
+  exit 1
+fi
+
 # Dont let client resize
 vncviewer -RemoteResize=0 localhost:$DISPLAY_NUM >"$RESULT_DIR/viewer.log" 2>&1 &
 VIEWER_PID=$!

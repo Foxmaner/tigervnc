@@ -41,10 +41,10 @@ public:
   static const int GRID_SIZE_MAX = 128;
 
   static constexpr double MIN_THRESHOLD_BUCKET_RATIO =
-      0.50; // Minimum number of changed buckets to be considered video
+      0.70; // Minimum number of changed buckets to be considered video
 
   static constexpr double MIN_KEEP_BUCKET_RATIO =
-      0.25; // Minimum number of changed buckets for a cell that is already
+      0.30; // Minimum number of changed buckets for a cell that is already
            // video to stay video
 
   // &&& Variables that will be fixed during testing &&&

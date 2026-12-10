@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 parser = argparse.ArgumentParser("Generate a graph of performance metrics.")
 parser.add_argument("result_folder", help="The folderlocation for the results")
 parser.add_argument("--baseline", help="The baseline result folder to compare with. "
-                    "Defaults to the latest <video>_<date>_<time>_performance_baseline "
+                    "Defaults to the latest <date>_<time>_performance_<test>_<video nr>_baseline "
                     "folder of the same video")
 args = parser.parse_args()
 
@@ -17,14 +17,14 @@ args = parser.parse_args()
 script_dir = os.path.dirname(os.path.abspath(__file__))
 results_dir = os.path.join(script_dir, "..", "results")
 result_path = os.path.join(results_dir, args.result_folder)
-#Folder names are <video>_<date>_<time>_performance[_baseline]
-folder_match = re.match(r"(.+)_\d{8}_\d{6}_performance", args.result_folder)
+#Folder names are <date>_<time>_performance_<test>_<video nr>[_baseline]
+folder_match = re.match(r"\d{8}_\d{6}_performance_(.+)_(\d+)(_baseline)?$", args.result_folder)
 if not folder_match:
-    print("Error: The result folder name is not <video>_<date>_<time>_performance.")
+    print("Error: The result folder name is not <date>_<time>_performance_<test>_<video nr>[_baseline].")
     sys.exit(1)
-video_id = folder_match.group(1)
-video_name = video_id.replace("_", " ")
-video_name = video_name.capitalize()
+test_name = folder_match.group(1)
+video_nr = folder_match.group(2)
+video_name = f"Video {video_nr} ({test_name})"
 #Get the path of the graph folder
 graphs_dir = os.path.join(script_dir, "..", "graphs",args.result_folder)
 os.makedirs(graphs_dir, exist_ok=True)
@@ -50,23 +50,34 @@ if os.path.exists(info_path):
 
 #Keys in info.txt that describe the run rather than the VideoDetector.
 #Everything else, e.g. settings added by hand, is shown as a setting
-NOT_SETTINGS = {"test", "video", "video_size", "duration", "geometry",
+NOT_SETTINGS = {"test", "video", "video_nr", "video_size", "duration", "geometry",
                 "sample_interval_s", "cores", "xvnc_args", "commit",
                 "samples", "cpu_avg_percent", "cpu_max_percent",
                 "cpu_time_s", "rss_avg_mib", "rss_max_mib", "rss_peak_mib"}
 
-#Writes the VideoDetector settings in a box to the right of the graph,
-#if there are any in info.txt
-def add_settings(ax):
-    lines = [f"{key} = {value}" for key, value in info.items()
-             if key not in NOT_SETTINGS]
-    if not lines:
-        print("No VideoDetector settings in info.txt, skipping the settings box")
-        return
+#The VideoDetector settings in info.txt, as "key = value"
+settings = [f"{key} = {value}" for key, value in info.items()
+            if key not in NOT_SETTINGS]
 
-    ax.text(1.02, 0.5, "VideoDetector settings\n\n" + "\n".join(lines),
-            transform=ax.transAxes, ha="left", va="center",
-            family="monospace", fontsize=8,
+#Number of columns in the settings box below the graphs
+SETTINGS_COLUMNS = 3
+
+#Writes the VideoDetector settings in a box spanning the width below the
+#graphs, in columns that are filled one row at a time
+def add_settings(ax):
+    ax.axis("off")
+    rows = [settings[i:i + SETTINGS_COLUMNS]
+            for i in range(0, len(settings), SETTINGS_COLUMNS)]
+    #Pad every column to its widest entry so the columns line up
+    widths = [max(len(row[col]) for row in rows if col < len(row))
+              for col in range(len(rows[0]))]
+    text = "\n".join("    ".join(entry.ljust(widths[col])
+                                 for col, entry in enumerate(row)).rstrip()
+                     for row in rows)
+
+    ax.text(0.5, 0.5, "VideoDetector settings\n\n" + text,
+            transform=ax.transAxes, ha="center", va="center",
+            multialignment="left", family="monospace", fontsize=8,
             bbox=dict(boxstyle="round", facecolor="white", edgecolor="gray"))
 
 #Load in CSV
@@ -76,7 +87,8 @@ performance_data = pd.read_csv(os.path.join(result_path, "performance.csv"))
 def find_baseline():
     if args.baseline:
         return args.baseline
-    pattern = re.compile(re.escape(video_id) + r"_\d{8}_\d{6}_performance_baseline$")
+    #Any test name, the folders start with the date so the last one is the latest
+    pattern = re.compile(r"\d{8}_\d{6}_performance_.+_" + video_nr + r"_baseline$")
     baselines = sorted(folder for folder in os.listdir(results_dir)
                        if pattern.match(folder) and folder != args.result_folder)
     return baselines[-1] if baselines else None
@@ -84,7 +96,7 @@ def find_baseline():
 baseline_folder = find_baseline()
 baseline_data = None
 if baseline_folder is None:
-    print(f"No baseline run found for {video_id}, plotting without baseline")
+    print(f"No baseline run found for video {video_nr}, plotting without baseline")
 else:
     baseline_csv = os.path.join(results_dir, baseline_folder, "performance.csv")
     if not os.path.exists(baseline_csv):
@@ -103,8 +115,16 @@ def rolling_average(data, column):
 
 cpu_rolling = rolling_average(performance_data, "cpu_percent")
 
-    #Create graph
-fig, (ax_cpu, ax_mem) = plt.subplots(1, 2, figsize=(14, 5))
+    #Create graph, with a row for the settings below the graphs if there are any
+if settings:
+    fig = plt.figure(figsize=(14, 6.5))
+    grid = fig.add_gridspec(2, 2, height_ratios=[5, 1], hspace=0.3)
+    ax_cpu = fig.add_subplot(grid[0, 0])
+    ax_mem = fig.add_subplot(grid[0, 1])
+    ax_settings = fig.add_subplot(grid[1, :])
+else:
+    print("No VideoDetector settings in info.txt, skipping the settings box")
+    fig, (ax_cpu, ax_mem) = plt.subplots(1, 2, figsize=(14, 5))
 
 
 ax_cpu.plot(performance_data["time"], performance_data["cpu_percent"], alpha=0.3, label="Raw")
@@ -148,8 +168,8 @@ ax_mem.set_xlabel("Time (s)")
 ax_mem.set_ylabel("RSS (MiB)")
 ax_mem.grid(True)
 
-#To the right of the memory graph, so it ends up right of both graphs
-add_settings(ax_mem)
+if settings:
+    add_settings(ax_settings)
 
     #Export
 plt.savefig(os.path.join(graphs_dir, "cpu_memory.pdf"), bbox_inches="tight")
