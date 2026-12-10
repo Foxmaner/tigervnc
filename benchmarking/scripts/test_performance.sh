@@ -73,6 +73,13 @@ for _ in $(seq 50); do
   sleep 0.1
 done
 
+# Stop if Xvnc did not start, e.g. because of an unknown option
+if [ ! -S /tmp/.X11-unix/X$DISPLAY_NUM ]; then
+  echo "Xvnc did not start, see $RESULT_DIR/Xvnc.log" >&2
+  tail -5 "$RESULT_DIR/Xvnc.log" >&2
+  exit 1
+fi
+
 # Dont let client resize
 vncviewer -RemoteResize=0 localhost:$DISPLAY_NUM >"$RESULT_DIR/viewer.log" 2>&1 &
 VIEWER_PID=$!
@@ -80,7 +87,10 @@ sleep 1
 
 # --- Running -----------------------------------------------------------
 
+# The videos are lossless and about 1 GB per 8 s, so give mpv a cache
+# of a few seconds, the default of 150 MiB only holds about one second
 DISPLAY=:$DISPLAY_NUM mpv --vo=x11 --fs --ao=null --no-osc --osd-level=0 \
+  --cache=yes --demuxer-max-bytes=2GiB \
   --no-input-default-bindings --cursor-autohide=always \
   "$VIDEO" >"$RESULT_DIR/mpv.log" 2>&1 &
 MPV_PID=$!
