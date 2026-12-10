@@ -87,7 +87,10 @@ sleep 1
 
 # --- Running -----------------------------------------------------------
 
+# The videos are lossless and about 1 GB per 8 s, so give mpv a cache
+# of a few seconds, the default of 150 MiB only holds about one second
 DISPLAY=:$DISPLAY_NUM mpv --vo=x11 --fs --ao=null --no-osc --osd-level=0 \
+  --cache=yes --demuxer-max-bytes=2GiB \
   --no-input-default-bindings --cursor-autohide=always \
   "$VIDEO" >"$RESULT_DIR/mpv.log" 2>&1 &
 MPV_PID=$!
