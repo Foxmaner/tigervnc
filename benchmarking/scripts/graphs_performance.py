@@ -127,7 +127,6 @@ else:
     fig, (ax_cpu, ax_mem) = plt.subplots(1, 2, figsize=(14, 5))
 
 
-ax_cpu.plot(performance_data["time"], performance_data["cpu_percent"], alpha=0.3, label="Raw")
 ax_cpu.plot(performance_data["time"], cpu_rolling, label="1 s rolling average")
 cpu_avg = performance_data["cpu_percent"].mean()
 ax_cpu.axhline(cpu_avg, color="red", linestyle="--", label=f"Average: {cpu_avg:.1f} %")
@@ -141,7 +140,6 @@ ax_cpu.legend()
 
 
 ax_mem.plot(performance_data["time"], performance_data["rss_mib"], label="Raw")
-mem_max = performance_data["rss_mib"].max()
 mem_avg = performance_data["rss_mib"].mean()
 ax_mem.axhline(mem_avg, color="red", linestyle="--", label=f"Average: {mem_avg:.1f} MiB")
 if baseline_data is not None:
@@ -150,8 +148,6 @@ if baseline_data is not None:
     baseline_mem_avg = baseline_data["rss_mib"].mean()
     ax_mem.axhline(baseline_mem_avg, color="gray", linestyle="--",
                    label=f"Baseline average: {baseline_mem_avg:.1f} MiB")
-    mem_max = max(mem_max, baseline_data["rss_mib"].max())
-ax_mem.set_ylim(0, mem_max * 1.5)
 ax_mem.legend()
 
     #Add titles and labels
@@ -160,7 +156,6 @@ fig.suptitle(f"{video_name}: CPU and memory usage")
 ax_cpu.set_title("CPU usage")
 ax_cpu.set_xlabel("Time (s)")
 ax_cpu.set_ylabel("CPU (%)")
-ax_cpu.set_ylim(bottom=0)
 ax_cpu.grid(True)
 
 ax_mem.set_title("Memory usage (RSS)")
