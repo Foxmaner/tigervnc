@@ -22,6 +22,8 @@ if not folder_match:
 test_name = folder_match.group(1)
 video_nr = folder_match.group(2)
 video_name = f"Video {video_nr} ({test_name})"
+#Added to the end of every PDF name: _<type of test>_<test>_<video nr>
+file_suffix = f"_detection_{test_name}_{video_nr}"
 #Get the path of the graph folder
 graphs_dir = os.path.join(script_dir, "..", "graphs",args.result_folder)
 os.makedirs(graphs_dir, exist_ok=True)
@@ -108,7 +110,7 @@ ax.set_ylim(0, 1.05)
 ax.grid(True)
 
     #Export
-plt.savefig(os.path.join(graphs_dir, "success_plot.pdf"), bbox_inches="tight")
+plt.savefig(os.path.join(graphs_dir, f"success_plot{file_suffix}.pdf"), bbox_inches="tight")
 plt.close()
 
 #Overlap/Precission/Recall graph
@@ -128,7 +130,7 @@ ax.grid(True)
 ax.legend()
 
     #Export
-plt.savefig(os.path.join(graphs_dir, "overlap_precision_recall.pdf"), bbox_inches="tight")
+plt.savefig(os.path.join(graphs_dir, f"overlap_precision_recall{file_suffix}.pdf"), bbox_inches="tight")
 plt.close()
 
 #Nr of cells count graph
@@ -144,5 +146,5 @@ ax.set_ylim(bottom=0)
 ax.grid(True)
 
     #Export
-plt.savefig(os.path.join(graphs_dir, "cell_plot.pdf"), bbox_inches="tight")
+plt.savefig(os.path.join(graphs_dir, f"cell_plot{file_suffix}.pdf"), bbox_inches="tight")
 plt.close()
