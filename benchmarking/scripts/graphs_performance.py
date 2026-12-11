@@ -25,6 +25,8 @@ if not folder_match:
 test_name = folder_match.group(1)
 video_nr = folder_match.group(2)
 video_name = f"Video {video_nr} ({test_name})"
+#Added to the end of every PDF name: _<type of test>_<test>_<video nr>
+file_suffix = f"_performance_{test_name}_{video_nr}"
 #Get the path of the graph folder
 graphs_dir = os.path.join(script_dir, "..", "graphs",args.result_folder)
 os.makedirs(graphs_dir, exist_ok=True)
@@ -167,5 +169,5 @@ if settings:
     add_settings(ax_settings)
 
     #Export
-plt.savefig(os.path.join(graphs_dir, "cpu_memory.pdf"), bbox_inches="tight")
+plt.savefig(os.path.join(graphs_dir, f"cpu_memory{file_suffix}.pdf"), bbox_inches="tight")
 plt.close()
