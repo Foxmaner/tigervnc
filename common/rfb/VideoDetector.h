@@ -38,7 +38,7 @@ public:
 
   // &&& Variables that will be tuned during testing &&&
 
-  static const int GRID_SIZE_MAX = 128;
+  static const int GRID_SIZE_MAX = 8;
 
   static constexpr double MIN_THRESHOLD_BUCKET_RATIO =
       0.70; // Minimum number of changed buckets to be considered video
