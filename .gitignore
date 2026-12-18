@@ -20,7 +20,8 @@ build/
 results/
 footage/
 graphs/
-.webm
-.zones
-.patch
-vscode/
+*.webm
+*.zones
+*.patch
+.vscode/
+__pycache__/
