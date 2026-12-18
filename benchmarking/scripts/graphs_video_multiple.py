@@ -170,6 +170,7 @@ for video_nr in sorted(runs):
             #Add titles and labels
         ax.set_title(title)
         ax.set_xlabel("Sample, 10 samples = 1 second")
+        ax.margins(x=0)
         ax.set_xlim(left=0)
         ax.set_ylabel("Score")
         ax.set_ylim(0, 1.05)
@@ -191,6 +192,7 @@ for video_nr in sorted(runs):
         #Add titles and labels
     ax.set_title(f"{video_name}: Number of cells")
     ax.set_xlabel("Sample, 10 samples = 1 second")
+    ax.margins(x=0)
     ax.set_xlim(left=0)
     ax.set_ylabel("Number of rectangles")
     ax.set_ylim(bottom=0)
