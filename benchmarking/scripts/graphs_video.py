@@ -124,6 +124,7 @@ ax.plot(overlap_data["sample"], overlap_data["recall"], label="Recall")
     #Add titles and labels
 ax.set_title(f"{video_name}: Overlap, precision and recall")
 ax.set_xlabel("Sample, 10 samples = 1 second")
+ax.set_xlim(left=0)
 ax.set_ylabel("Score")
 ax.set_ylim(0, 1.05)
 ax.grid(True)
@@ -141,6 +142,7 @@ ax.plot(overlap_data["sample"], overlap_data["cell_rect_count"], label="Number o
     #Add titles and labels
 ax.set_title(f"{video_name}: Number of cells")
 ax.set_xlabel("Sample, 10 samples = 1 second")
+ax.set_xlim(left=0)
 ax.set_ylabel("Number of rectangles")
 ax.set_ylim(bottom=0)
 ax.grid(True)

@@ -186,11 +186,13 @@ for video_nr in sorted(runs):
 
     ax_cpu.set_title("CPU usage, 1 s rolling average")
     ax_cpu.set_xlabel("Time (s)")
+    ax_cpu.set_xlim(left=0)
     ax_cpu.set_ylabel("CPU (%)")
     ax_cpu.grid(True)
 
     ax_mem.set_title("Memory usage (RSS)")
     ax_mem.set_xlabel("Time (s)")
+    ax_mem.set_xlim(left=0)
     ax_mem.set_ylabel("RSS (MiB)")
     ax_mem.grid(True)
 
