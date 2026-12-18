@@ -1,0 +1,52 @@
+
+Xvnc TigerVNC 1.16.80 - built 2026-12-11 13:45
+Copyright (C) 1999-2026 TigerVNC team and many others (see README.rst)
+See https://www.tigervnc.org for information on TigerVNC.
+Underlying X server release 12101026
+
+
+Fri Dec 11 14:46:55 2026
+ vncext:      VNC extension running
+ vncext:      Listening for VNC connections on interface all, port 5909
+ VideoDetector: Settings: grid_size_max=8 grid_size_min=8 bucket_ms=100
+              history_buckets=50 history_ms=5000
+              min_threshold_bucket_ratio=0.70 min_keep_bucket_ratio=0.30
+              min_video_region_ratio=0.10 fullscreen_video_region_ratio=0.80
+              fullscreen_keep_video_region_ratio=0.60
+ vncext:      Created VNC server for screen 0
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Multiple symbols for level 1/group 1 on key <FK23>
+>                   Using F23, ignoring XF86TouchpadOff
+> Warning:          Symbol map for key <FK23> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Symbol map for key <FK24> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOn
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOff
+> Warning:          Could not resolve keysym XF86ActionOnSelection
+> Warning:          Could not resolve keysym XF86ContextualInsert
+> Warning:          Could not resolve keysym XF86ContextualQuery
+Errors from xkbcomp are not fatal to the X server
+[mi] mieq: warning: overriding existing handler (nil) with 0x66d700 for event 2
+[mi] mieq: warning: overriding existing handler (nil) with 0x66d700 for event 3
+ Connections: Accepted: [::1]::43298
+ SConnection: Client needs protocol version 3.8
+ SConnection: Client requests security type None (1)
+ VNCSConnST:  Server default pixel format: depth 24 (32bpp) little-endian
+              rgb888
+
+Fri Dec 11 14:50:57 2026
+ VNCSConnST:  Closing [::1]::43298: Server shutting down
+ EncodeManager: Framebuffer updates: 24696
+ EncodeManager:   Tight:
+ EncodeManager:     Solid: 43.188 krects, 130.551 Mpixels
+ EncodeManager:            674.812 KiB (1:756.461 ratio)
+ EncodeManager:     Bitmap RLE: 16.15 krects, 5.20989 Mpixels
+ EncodeManager:                 457.059 KiB (1:44.9404 ratio)
+ EncodeManager:     Indexed RLE: 344.947 krects, 111.331 Mpixels
+ EncodeManager:                  55.2392 MiB (1:7.75972 ratio)
+ EncodeManager:   JPEG:
+ EncodeManager:     Full color: 529.073 krects, 2.45014 Gpixels
+ EncodeManager:                 935.67 MiB (1:9.99562 ratio)
+ EncodeManager:   Total:: 933.358 krects, 2.69723 Gpixels
+ EncodeManager:          992.014 MiB (1:10.3827 ratio)

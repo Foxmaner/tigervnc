@@ -1,0 +1,17 @@
+test=baseconf
+video=/var/tmp/footage/video_1/video_1.avi
+video_nr=1
+video_size=1920x1200
+duration=240.316667
+geometry=1920x1200
+sample_interval_s=0.1
+cores=16
+xvnc_args=
+commit=840ed3f5
+samples=2337
+cpu_avg_percent=24.86
+cpu_max_percent=87.85
+cpu_time_s=59.89
+rss_avg_mib=93.51
+rss_max_mib=93.57
+rss_peak_mib=93.57

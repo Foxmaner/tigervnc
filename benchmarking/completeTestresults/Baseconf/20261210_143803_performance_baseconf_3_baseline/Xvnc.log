@@ -1,0 +1,49 @@
+
+Xvnc TigerVNC 1.16.80 - built 2026-12-10 13:28
+Copyright (C) 1999-2026 TigerVNC team and many others (see README.rst)
+See https://www.tigervnc.org for information on TigerVNC.
+Underlying X server release 12101026
+
+
+Thu Dec 10 14:38:03 2026
+ vncext:      VNC extension running
+ vncext:      Listening for VNC connections on interface all, port 5909
+ vncext:      Created VNC server for screen 0
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Multiple symbols for level 1/group 1 on key <FK23>
+>                   Using F23, ignoring XF86TouchpadOff
+> Warning:          Symbol map for key <FK23> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Symbol map for key <FK24> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOn
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOff
+> Warning:          Could not resolve keysym XF86ActionOnSelection
+> Warning:          Could not resolve keysym XF86ContextualInsert
+> Warning:          Could not resolve keysym XF86ContextualQuery
+Errors from xkbcomp are not fatal to the X server
+[mi] mieq: warning: overriding existing handler (nil) with 0x661440 for event 2
+[mi] mieq: warning: overriding existing handler (nil) with 0x661440 for event 3
+
+Thu Dec 10 14:38:04 2026
+ Connections: Accepted: [::1]::53410
+ SConnection: Client needs protocol version 3.8
+ SConnection: Client requests security type None (1)
+ VNCSConnST:  Server default pixel format: depth 24 (32bpp) little-endian
+              rgb888
+
+Thu Dec 10 14:42:05 2026
+ VNCSConnST:  Closing [::1]::53410: Server shutting down
+ EncodeManager: Framebuffer updates: 25703
+ EncodeManager:   Tight:
+ EncodeManager:     Solid: 39.575 krects, 49.082 Mpixels
+ EncodeManager:            618.359 KiB (1:310.807 ratio)
+ EncodeManager:     Bitmap RLE: 19.41 krects, 2.33618 Mpixels
+ EncodeManager:                 527.512 KiB (1:17.7308 ratio)
+ EncodeManager:     Indexed RLE: 1.10123 Mrects, 306.933 Mpixels
+ EncodeManager:                  191.364 MiB (1:6.18433 ratio)
+ EncodeManager:   JPEG:
+ EncodeManager:     Full color: 1.67448 Mrects, 7.99074 Gpixels
+ EncodeManager:                 2.00792 GiB (1:14.8345 ratio)
+ EncodeManager:   Total:: 2.8347 Mrects, 8.34909 Gpixels
+ EncodeManager:          2.19589 GiB (1:14.1785 ratio)
