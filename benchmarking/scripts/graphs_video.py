@@ -99,7 +99,8 @@ success_data = pd.read_csv(os.path.join(result_path, "success.csv"))
 
     #Create graph
 ax = create_graph()
-ax.plot(success_data["threshold"], success_data["success_rate"], marker="o")
+ax.plot(success_data["threshold"], success_data["success_rate"], marker="o",
+        label=f"Success rate (AUC {info.get('auc', '-')})")
 
     #Add titles and labels
 ax.set_title(f"{video_name}: Success plot")
@@ -108,6 +109,7 @@ ax.set_ylabel("Success rate")
 ax.set_xlim(0, 1)
 ax.set_ylim(0, 1.05)
 ax.grid(True)
+ax.legend()
 
     #Export
 plt.savefig(os.path.join(graphs_dir, f"success_plot{file_suffix}.pdf"), bbox_inches="tight")
@@ -117,9 +119,9 @@ plt.close()
 
     #Create graph
 ax = create_graph()
-ax.plot(overlap_data["sample"], overlap_data["overlap"], label="Overlap")
-ax.plot(overlap_data["sample"], overlap_data["precision"], label="Precision")
-ax.plot(overlap_data["sample"], overlap_data["recall"], label="Recall")
+ax.plot(overlap_data["sample"], overlap_data["overlap"], label=f"Overlap (avg {overlap_data['overlap'].mean():.2f})")
+ax.plot(overlap_data["sample"], overlap_data["precision"], label=f"Precision (avg {overlap_data['precision'].mean():.2f})")
+ax.plot(overlap_data["sample"], overlap_data["recall"], label=f"Recall (avg {overlap_data['recall'].mean():.2f})")
 
     #Add titles and labels
 ax.set_title(f"{video_name}: Overlap, precision and recall")
@@ -138,7 +140,8 @@ plt.close()
 #Nr of cells count graph
     #Create graph
 ax = create_graph()
-ax.plot(overlap_data["sample"], overlap_data["cell_rect_count"], label="Number of cells")
+ax.plot(overlap_data["sample"], overlap_data["cell_rect_count"],
+        label=f"Number of cells (avg {overlap_data['cell_rect_count'].mean():.0f})")
 
     #Add titles and labels
 ax.set_title(f"{video_name}: Number of cells")
@@ -148,6 +151,7 @@ ax.set_xlim(left=0)
 ax.set_ylabel("Number of rectangles")
 ax.set_ylim(bottom=0)
 ax.grid(True)
+ax.legend()
 
     #Export
 plt.savefig(os.path.join(graphs_dir, f"cell_plot{file_suffix}.pdf"), bbox_inches="tight")

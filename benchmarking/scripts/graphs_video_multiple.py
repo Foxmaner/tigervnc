@@ -165,7 +165,8 @@ for video_nr in sorted(runs):
     for ax, column, title in zip(axes, ["overlap", "precision", "recall"],
                                  ["Overlap", "Precision", "Recall"]):
         for run in video_runs:
-            ax.plot(run["overlap"]["sample"], run["overlap"][column], label=run["name"])
+            ax.plot(run["overlap"]["sample"], run["overlap"][column],
+                    label=f"{run['name']} (avg {run['overlap'][column].mean():.2f})")
 
             #Add titles and labels
         ax.set_title(title)
@@ -187,7 +188,8 @@ for video_nr in sorted(runs):
         #Create graph
     fig, (ax,) = create_graphs(settings)
     for run in video_runs:
-        ax.plot(run["overlap"]["sample"], run["overlap"]["cell_rect_count"], label=run["name"])
+        ax.plot(run["overlap"]["sample"], run["overlap"]["cell_rect_count"],
+                label=f"{run['name']} (avg {run['overlap']['cell_rect_count'].mean():.0f})")
 
         #Add titles and labels
     ax.set_title(f"{video_name}: Number of cells")
